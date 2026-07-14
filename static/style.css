@@ -1,0 +1,11 @@
+body { background: #f8f9fa; color: #212529; }
+.container { max-width: 720px; }
+h1 { color: #0d6efd; font-weight: 600; }
+form { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+input.form-control { border-radius: 4px; }
+.btn-primary { background: #0d6efd; border-color: #0d6efd; }
+.alert { font-weight: 500; }
+
+/* Make sure the page content is visible even with minimal styles */
+html, body { height: 100%; }
+.container { margin-top: 60px; }

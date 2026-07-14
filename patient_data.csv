@@ -1,0 +1,61 @@
+Symptoms,Disease
+"fever, cough, sore throat",Flu
+"fever, chills, body ache, headache",Flu
+"high fever, muscle pain, fatigue",Flu
+"dry cough, fever, loss of appetite",Flu
+"sore throat, fever, runny nose",Flu
+"body ache, chills, fever, headache",Flu
+"fever, sweat, cough, fatigue",Flu
+"cough, sore throat, fever, congestion",Flu
+"fever, chills, sore throat, tiredness",Flu
+"high fever, headache, nausea",Flu
+"headache, blurred vision, nausea",Migraine
+"throbbing headache, light sensitivity",Migraine
+"intense headache, vomiting, sound sensitivity",Migraine
+"one-sided headache, visual aura",Migraine
+"pulsating head pain, dizziness",Migraine
+"headache, nausea, foggy vision",Migraine
+"head pain, light sensitivity, nausea",Migraine
+"migraine, sound sensitivity, headache",Migraine
+"severe headache, tiredness, nausea",Migraine
+"headache, visual disturbance, dizziness",Migraine
+"chest pain, shortness of breath, sweating",Heart Disease
+"chest pressure, arm pain, dizziness",Heart Disease
+"radiating chest pain, nausea",Heart Disease
+"shortness of breath, palpitations, fatigue",Heart Disease
+"chest tightness, sweating, breathlessness",Heart Disease
+"heartburn, chest discomfort, dizziness",Heart Disease
+"pressure in chest, jaw pain, sweating",Heart Disease
+"chest pressure, shortness of breath, nausea",Heart Disease
+"pain in chest, left arm, difficulty breathing",Heart Disease
+"heart palpitations, fatigue, chest pressure",Heart Disease
+"stomach ache, nausea, bloating",Gastritis
+"acid reflux, heartburn, stomach pain",Gastritis
+"abdominal pain, indigestion, burning sensation",Gastritis
+"gastric pain, nausea, loss of appetite",Gastritis
+"stomach cramps, bloating, acid taste",Gastritis
+"nausea, heartburn, stomach discomfort",Gastritis
+"belly pain, indigestion, stomach upset",Gastritis
+"burning pain in stomach, nausea",Gastritis
+"acid reflux, belching, stomach discomfort",Gastritis
+"bloating, stomach ache, hunger pain",Gastritis
+"sneezing, runny nose, itchy eyes",Allergy
+"itchy throat, watery eyes, congestion",Allergy
+"sneezing, nasal congestion, itchy skin",Allergy
+"pollen allergy, itchy nose, red eyes",Allergy
+"runny nose, sneezing, itchy eyes",Allergy
+"watery eyes, cough, itchy throat",Allergy
+"hay fever, sneezing, watery eyes",Allergy
+"dust allergy, itchy nose, nasal congestion",Allergy
+"itchy eyes, runny nose, scratchy throat",Allergy
+"sneezing, itchy skin, nasal congestion",Allergy
+"fatigue, weight loss, excessive thirst",Diabetes
+"frequent urination, increased thirst, hunger",Diabetes
+"blurred vision, fatigue, dry mouth",Diabetes
+"slow healing wounds, fatigue, thirst",Diabetes
+"tingling feet, increased thirst, hunger",Diabetes
+"excessive thirst, headaches, tiredness",Diabetes
+"blurred vision, frequent urination, weight loss",Diabetes
+"extreme hunger, thirst, tiredness",Diabetes
+"dry mouth, increased hunger, frequent urination",Diabetes
+"numbness, fatigue, excessive thirst",Diabetes

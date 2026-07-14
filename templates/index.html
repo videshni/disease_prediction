@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 900px;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        h3 {
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 10px 30px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .disease-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .disease-btn {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+        .disease-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateY(-2px);
+        }
+        .disease-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+        .additional-fields {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .additional-fields.show {
+            display: block;
+            animation: slideIn 0.3s ease-in-out;
+        }
+        .field-group {
+            margin-bottom: 15px;
+        }
+        .field-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .field-group input,
+        .field-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .field-group input:focus,
+        .field-group select:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        .result-section {
+            margin-top: 30px;
+            animation: slideIn 0.5s ease-in-out;
+        }
+        .disease-result {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .disease-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .flu-subtype {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        .accuracy-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .medications-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 20px;
+        }
+        .medications-section h5 {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .med-list {
+            list-style: none;
+            padding: 0;
+        }
+        .med-list li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+            padding-left: 15px;
+        }
+        .med-list li:before {
+            content: "💊 ";
+            margin-right: 8px;
+        }
+        .additional-info-section {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #17a2b8;
+        }
+        .additional-info-section h5 {
+            color: #17a2b8;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .info-item {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(23, 162, 184, 0.2);
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #333;
+        }
+        .info-value {
+            color: #555;
+            margin-left: 10px;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="text-center">🏥 Disease Prediction from Symptoms</h1>
+    {% if model_accuracy %}
+    <div class="text-center mb-3" style="font-weight: 600; color: #333;">Model Accuracy (measured on test split): {{ model_accuracy | round(2) }}%</div>
+    {% endif %}
+    <form action="/predict" method="POST" class="mt-4">
+        <div class="mb-3">
+            <label for="symptoms" class="form-label">Enter your symptoms (e.g., fever, cough, headache):</label>
+            <input type="text" class="form-control" id="symptoms" name="symptoms" placeholder="e.g., fever, cough, sore throat" required>
+            <small class="text-muted">Separate multiple symptoms with commas. It will suggest a disease and show additional fields automatically.</small>
+        </div>
+
+        <div class="mb-4" id="generic-fields" style="display: none;">
+            <h3>More Symptom Details (Optional)</h3>
+            <p id="suggested-category" class="text-muted">Enter symptoms to see suggested follow-ups focused on your issue.</p>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="pain_level">Pain Intensity (1-10)</label>
+                    <input type="number" class="form-control" id="pain_level" name="pain_level" min="1" max="10" placeholder="e.g., 6">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="light_sensitivity">Light Sensitivity</label>
+                    <select class="form-control" id="light_sensitivity" name="light_sensitivity">
+                        <option value="">-- Select --</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label" for="pain_location">Pain Location</label>
+                    <select class="form-control" id="pain_location" name="pain_location">
+                        <option value="">-- Select --</option>
+                        <option value="Left Side">Left Side</option>
+                        <option value="Right Side">Right Side</option>
+                        <option value="Both Sides">Both Sides</option>
+                        <option value="Back of Head">Back of Head</option>
+                        <option value="Chest">Chest</option>
+                        <option value="Abdomen">Abdomen</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h3>Select Disease Type</h3>
+            <div class="disease-buttons">
+                {% for disease_key, disease_info in disease_categories.items() %}
+                <label class="disease-btn">
+                    <input type="radio" name="disease_category" value="{{ disease_key }}" style="display: none;" onchange="toggleAdditionalFields(this)">
+                    {{ disease_info.display_name }}
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Additional Fields Section -->
+        {% for disease_key, disease_info in disease_categories.items() %}
+        <div class="additional-fields" id="fields-{{ disease_key }}">
+            <h5>Additional Information for {{ disease_info.display_name }}</h5>
+            {% for field in disease_info.additional_fields %}
+            <div class="field-group">
+                <label for="{{ field.name }}">{{ field.label }}</label>
+                {% if field.type == 'text' %}
+                    <input type="text" id="{{ field.name }}" name="{{ field.name }}" placeholder="Enter {{ field.label|lower }}">
+                {% elif field.type == 'number' %}
+                    <input type="number" id="{{ field.name }}" name="{{ field.name }}" min="{{ field.min }}" max="{{ field.max }}" placeholder="Enter {{ field.label|lower }}">
+                {% elif field.type == 'select' %}
+                    <select id="{{ field.name }}" name="{{ field.name }}">
+                        <option value="">-- Select --</option>
+                        {% for option in field.options %}
+                        <option value="{{ option }}">{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" id="predict-btn" class="btn btn-primary w-100">Predict Disease</button>
+    </form>
+    
+    {% if prediction_text %}
+    <div class="result-section">
+        <div class="disease-result">
+            <div class="disease-name">🔍 Predicted Disease:</div>
+            <div style="font-size: 28px; font-weight: 700; margin-bottom: 10px;">{{ prediction_text }}</div>
+            
+            {% if flu_subtype %}
+            <div class="flu-subtype">
+                <strong>Specific Type:</strong> {{ flu_subtype }}
+            </div>
+            {% endif %}
+            
+            <div class="accuracy-badge" style="display: block; margin-top: 15px; background: rgba(255, 255, 255, 0.2); padding: 10px 16px; width: fit-content;">Prediction Confidence: {{ confidence }}%</div>
+            {% if model_accuracy %}
+            <div class="accuracy-badge" style="display: block; margin-top: 10px; background: rgba(255, 255, 255, 0.16); padding: 10px 16px; width: fit-content;">Model Accuracy: {{ model_accuracy | round(2) }}%</div>
+            {% endif %}
+            {% if accuracy_note %}
+            <div style="margin-top: 10px; font-weight: 600; color: #fff;">{{ accuracy_note }}</div>
+            {% endif %}
+            {% if prediction_override_reason %}
+            <div style="margin-top: 10px; font-weight: 600; color: #ffeb3b;">{{ prediction_override_reason }}</div>
+            {% endif %}
+        </div>
+        
+        {% if additional_info %}
+        <div class="additional-info-section">
+            <h5>📋 Your Information:</h5>
+            {% for label, value in additional_info.items() %}
+            <div class="info-item">
+                <span class="info-label">{{ label }}:</span>
+                <span class="info-value">{{ value }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        {% if medications %}
+        <div class="medications-section">
+            <h5>💊 Recommended Medications:</h5>
+            <ul class="med-list">
+                {% for medication in medications %}
+                <li>{{ medication }}</li>
+                {% endfor %}
+            </ul>
+            <small class="text-muted d-block mt-3">⚠️ Note: This is for informational purposes only. Always consult a healthcare professional before taking any medication.</small>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<script>
+const symptomCategoryRules = {
+    "Flu": ["fever", "temperature", "cough", "sore throat", "chills", "body ache", "fatigue", "sweat"],
+    "Migraine": ["headache", "migraine", "light sensitivity", "nausea", "throbbing", "aura"],
+    "Heart Disease": ["chest pain", "pressure", "shortness of breath", "palpitation", "heart"],
+    "Gastritis": ["stomach", "indigestion", "heartburn", "acid", "nausea", "belly"] ,
+    "Allergy": ["sneeze", "runny nose", "itch", "hives", "pollen", "dust"],
+    "Diabetes": ["thirst", "urination", "blurred vision", "fatigue", "hunger"]
+};
+
+function mapSymptomsToCategory(symptoms) {
+    const text = symptoms.toLowerCase();
+    let matched = null;
+    let maxCount = 0;
+
+    Object.entries(symptomCategoryRules).forEach(([category, keywords]) => {
+        let count = 0;
+        keywords.forEach((keyword) => {
+            if (text.includes(keyword)) {
+                count += 1;
+            }
+        });
+        if (count > maxCount) {
+            maxCount = count;
+            matched = category;
+        }
+    });
+
+    return matched;
+}
+
+function toggleAdditionalFields(element) {
+    const allFields = document.querySelectorAll('.additional-fields');
+    allFields.forEach(field => field.classList.remove('show'));
+
+    const allButtons = document.querySelectorAll('.disease-btn');
+    allButtons.forEach(btn => btn.classList.remove('active'));
+
+    if (element && element.value) {
+        const fieldId = 'fields-' + element.value;
+        const fieldsElement = document.getElementById(fieldId);
+        if (fieldsElement) {
+            fieldsElement.classList.add('show');
+        }
+        const parentLabel = element.closest('.disease-btn');
+        if (parentLabel) {
+            parentLabel.classList.add('active');
+        }
+        document.getElementById('generic-fields').style.display = 'none';
+        document.getElementById('suggested-category').innerText = `Suggested follow-up fields for ${element.value}.`;
+    } else {
+        document.getElementById('generic-fields').style.display = 'block';
+        document.getElementById('suggested-category').innerText = 'No clear category suggestion; you may still complete generic details.';
+    }
+}
+
+function processSymptomsInput() {
+    const symptoms = document.getElementById('symptoms').value;
+    const category = mapSymptomsToCategory(symptoms);
+    const genericPanel = document.getElementById('generic-fields');
+
+    if (category) {
+        const radio = document.querySelector(`input[name="disease_category"][value="${category}"]`);
+        if (radio) {
+            radio.checked = true;
+            toggleAdditionalFields(radio);
+            genericPanel.style.display = 'none';
+            document.getElementById('suggested-category').innerText = `Detected likely disease: ${category}. Please review extra questions.`;
+            return;
+        }
+    } else {
+        const selected = document.querySelector('input[name="disease_category"]:checked');
+        if (selected) {
+            selected.checked = false;
+        }
+        toggleAdditionalFields(null);
+    }
+
+    genericPanel.style.display = 'block';
+    document.getElementById('suggested-category').innerText = 'No specific match from symptoms; fill extra fields if useful.';
+}
+
+// Attach handlers
+window.addEventListener('DOMContentLoaded', function() {
+    const selectedRadio = document.querySelector('input[name="disease_category"]:checked');
+    if (selectedRadio) {
+        toggleAdditionalFields(selectedRadio);
+    } else {
+        document.getElementById('generic-fields').style.display = 'block';
+    }
+
+    const additionalInputs = document.querySelectorAll('.additional-fields input, .additional-fields select');
+    additionalInputs.forEach(input => {
+        // Removed auto-predict listeners to prevent automatic form submission
+    });
+
+    document.getElementById('symptoms').addEventListener('input', processSymptomsInput);
+
+    const diseaseRadios = document.querySelectorAll('input[name="disease_category"]');
+    diseaseRadios.forEach(radio => radio.addEventListener('change', function() {
+        toggleAdditionalFields(this);
+    }));
+});
+
+</script>
+</body>
+</html>
